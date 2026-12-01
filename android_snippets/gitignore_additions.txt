@@ -1,0 +1,4 @@
+# Add these lines to your .gitignore. NEVER commit your keystore or passwords.
+android/key.properties
+*.jks
+*.keystore

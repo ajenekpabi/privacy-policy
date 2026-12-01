@@ -1,0 +1,39 @@
+// android/app/build.gradle  (the older Groovy format, if your project has this
+// file instead of build.gradle.kts). Merge into your generated file.
+
+// ---- 1. at the very top --------------------------------------------------
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+// ---- 2. inside android { ... } -------------------------------------------
+android {
+    // namespace "com.yourname.colorsort"
+    defaultConfig {
+        // applicationId "com.yourname.colorsort"
+        minSdkVersion 23
+        // targetSdkVersion 36   // Google Play requires API 36 for new apps/updates
+    }
+    signingConfigs {
+        release {
+            keyAlias keystoreProperties['keyAlias']
+            keyPassword keystoreProperties['keyPassword']
+            storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+            storePassword keystoreProperties['storePassword']
+        }
+    }
+    buildTypes {
+        debug {
+            manifestPlaceholders = [admobAppId: "ca-app-pub-3940256099942544~3347511713"]
+        }
+        release {
+            manifestPlaceholders = [admobAppId: "ca-app-pub-REPLACE_ME~REPLACE_ME"]
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}

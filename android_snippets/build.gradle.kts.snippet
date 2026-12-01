@@ -1,0 +1,54 @@
+// android/app/build.gradle.kts  (Flutter's default since 2024).
+// Merge these pieces into your generated file; don't replace it.
+
+// ---- 1. at the very top of the file -------------------------------------
+import java.io.FileInputStream
+import java.util.Properties
+
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}
+
+// ---- 2. inside android { ... } ------------------------------------------
+android {
+    // namespace and applicationId: use YOUR reverse-domain id, e.g.
+    // com.yourname.colorsort. It can NEVER be changed after publishing.
+    // namespace = "com.yourname.colorsort"
+
+    defaultConfig {
+        // applicationId = "com.yourname.colorsort"
+        minSdk = 23
+        // Google Play requires targeting Android 16 (API 36) for new apps and
+        // updates. A current Flutter does this for you; if not, set it here:
+        // targetSdk = 36
+    }
+
+    signingConfigs {
+        create("release") {
+            keyAlias = keystoreProperties["keyAlias"] as String?
+            keyPassword = keystoreProperties["keyPassword"] as String?
+            storeFile = keystoreProperties["storeFile"]?.let { file(it) }
+            storePassword = keystoreProperties["storePassword"] as String?
+        }
+    }
+
+    buildTypes {
+        debug {
+            // Google's TEST AdMob app id: safe to click while developing.
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+        }
+        release {
+            // YOUR real AdMob app id (looks like ca-app-pub-1234567890123456~1234567890)
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-REPLACE_ME~REPLACE_ME"
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+}

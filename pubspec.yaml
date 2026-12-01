@@ -1,0 +1,46 @@
+name: bubble_sort_game
+description: A color-sort bottle puzzle with AdMob banner, interstitial and rewarded ads.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_mobile_ads: ^9.1.0
+  flutter_riverpod: ^2.6.1
+  shared_preferences: ^2.5.3
+  audioplayers: ^6.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.0
+  flutter_native_splash: ^2.4.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sounds/
+
+# Generates the Android launcher icons from assets/icon (run once, and again if
+# you change the artwork):   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#2B1760"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  adaptive_icon_monochrome: "assets/icon/icon_monochrome.png"
+  min_sdk_android: 23
+
+# Generates the launch screen:   dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#1B1446"
+  image: assets/splash/splash_logo.png
+  android_12:
+    color: "#1B1446"
+    image: assets/splash/splash_logo.png

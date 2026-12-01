@@ -1,0 +1,8 @@
+<!-- Add inside <application> in android/app/src/main/AndroidManifest.xml -->
+<!-- This is Google's TEST app ID. Replace with your real AdMob App ID (ca-app-pub-XXXX~YYYY) before release. -->
+<meta-data
+    android:name="com.google.android.gms.ads.APPLICATION_ID"
+    android:value="ca-app-pub-3940256099942544~3347511713"/>
+
+<!-- Also add above <application>: -->
+<uses-permission android:name="android.permission.INTERNET"/>

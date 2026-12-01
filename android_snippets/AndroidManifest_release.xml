@@ -1,0 +1,26 @@
+<!-- android/app/src/main/AndroidManifest.xml : what to have in it.
+     (Compare with your generated file and add what is missing.) -->
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Needed only to load ads. The game itself works fully offline. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- android:label is the name shown under the icon.
+         android:enableOnBackInvokedCallback turns on Android 13+ predictive back. -->
+    <application
+        android:label="Color Sort"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:enableOnBackInvokedCallback="true">
+
+        <!-- AdMob App ID. The value comes from build.gradle (see
+             build.gradle.kts.snippet): Google's TEST id for debug builds,
+             YOUR real id for release builds. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}"/>
+
+        <!-- ...your existing <activity> and flutterEmbedding meta-data stay as they are... -->
+    </application>
+</manifest>

@@ -1,0 +1,6 @@
+# Copy to android/key.properties (NOT inside git) and fill in. Use forward slashes
+# in the path, even on Windows.
+storePassword=YOUR_KEYSTORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=upload
+storeFile=C:/Users/YOUR_NAME/upload-keystore.jks
